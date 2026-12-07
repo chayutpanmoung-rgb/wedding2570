@@ -377,6 +377,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .again{margin-top:14px}
 .err{color:#b3261e;font-size:14px;min-height:1em}
 .busy{opacity:.6;pointer-events:none}
+#rsvp{padding-bottom:96px}
 </style>
 <section class="page top-spr" id="rsvp" style="text-align:center">
  <img class="pf" src="img/petal7.webp" alt="" style="right:8px;top:30px;width:32px;transform:rotate(-35deg)">
@@ -410,54 +411,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
  <div class="msg" id="ok" role="status"></div>
  <p class="note draft-only" id="apiNote">ร่าง: ฟอร์มยังไม่ได้ต่อกับ Google Sheet คำตอบจะยังไม่ถูกบันทึก</p>
 </section>
-<hr class="sep">
-
-<style>
-.wishes{display:grid;gap:14px;margin-top:22px;text-align:left}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;position:relative;box-shadow:0 6px 16px rgba(60,10,20,.08);transform:rotate(var(--t,0deg))}
-.pc::after{content:"";position:absolute;right:12px;top:12px;width:30px;height:36px;border:1.5px dashed var(--line);border-radius:3px}
-.pc p{margin:0 44px 8px 0;font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.pc b{font:400 18px/1.3 "Charm",serif;color:var(--head)}
-.empty{color:var(--soft);text-align:center;font-size:15px;padding:12px}
-.more{margin-top:14px}
-</style>
-<section class="page top-spr" id="wish" style="text-align:center">
- <img class="spr c" src="img/fl-corner.webp" alt="">
- <img class="pf" src="img/petal2.webp" alt="" style="left:10px;bottom:24px;width:34px;transform:rotate(-20deg)">
- <span class="en">Postcards · Messages</span>
- <h2>ส่งคำอวยพร</h2>
- <p style="margin:12px 0 0">เขียนถึงเราได้เลย<br>ข้อความจะขึ้นเป็นโปสการ์ดในหน้านี้</p>
- <form id="wf" novalidate>
-  <div><label for="wname">ชื่อของคุณ</label><input id="wname" autocomplete="name"></div>
-  <div><label for="wmsg">คำอวยพร</label><textarea id="wmsg" maxlength="400"></textarea></div>
-  <div class="err" id="werr" aria-live="polite"></div>
-  <button class="btn" type="submit">ส่งโปสการ์ด</button>
- </form>
- <div class="wishes" id="wishes"><p class="empty">ยังไม่มีคำอวยพร เป็นคนแรกที่เขียนถึงเราได้เลย</p></div>
- <button class="btn o more" type="button" id="wmore" hidden>ดูคำอวยพรเพิ่ม</button>
-</section>
-<hr class="sep">
-
-<style>
-.seat{max-width:420px;margin:22px auto 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-.seat .btn{padding:12px 18px}
-.seat-out{margin-top:18px;min-height:1.5em}
-.tbl{display:inline-block;background:#1a0d10;color:#f6e3cf;border-radius:14px;padding:16px 26px;box-shadow:0 14px 30px rgba(40,6,14,.25)}
-.tbl small{display:block;font:600 12px/1.3 "Cormorant Garamond",serif;letter-spacing:.14em;color:var(--gold)}
-.tbl b{display:block;font:600 46px/1.1 "Cormorant Garamond",serif}
-</style>
-<section class="page" id="seat" style="text-align:center">
- <img class="pf" src="img/petal5.webp" alt="" style="right:14px;top:36px;width:30px;transform:rotate(30deg)">
- <span class="en">Find your seat</span>
- <h2>หาโต๊ะของคุณ</h2>
- <p style="margin:12px 0 0" id="seatLead">พิมพ์ชื่อเพื่อดูว่านั่งโต๊ะไหน<br>เปิดให้ค้นหาได้ใกล้วันงาน</p>
- <form class="seat" id="sf" novalidate role="search">
-  <label for="sname" class="vh" style="position:absolute;left:-9999px">ชื่อที่ใช้ตอบรับ</label>
-  <input id="sname" placeholder="ชื่อที่ใช้ตอบรับ">
-  <button class="btn" type="submit">ค้นหา</button>
- </form>
- <div class="seat-out" id="sout" aria-live="polite"></div>
-</section>
 </main>
 
 <style>
@@ -486,7 +439,6 @@ const C={
  photos:[{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''}],
  rsvpBy:'',                        /* เช่น '30 กันยายน 2570' */
  api:'https://script.google.com/macros/s/AKfycbzcEH9QulaWWQ5EgHBXuV0-iPhbbJ0mCxp-cRM5m3Paa25glcHxaCVv1xsd7Lh2bGvF/exec',
- seatOpen:[2027,10,16],            /* เปิดค้นหาโต๊ะตั้งแต่วันนี้ */
  afterFrom:[2027,10,24], album:'', /* หลังวันงาน: เปลี่ยนเป็นหน้าขอบคุณ + อัลบั้ม */
  draft:true                        /* false = ซ่อนป้าย "ร่าง" ทั้งหมด */
 };
@@ -518,7 +470,7 @@ const pics=$('#pics');const step=d=>{const w=pics.querySelector('.pol');if(w)pic
 $('#pPrev').addEventListener('click',()=>step(-1));$('#pNext').addEventListener('click',()=>step(1));
 /* ลิงก์เฉพาะคน: ?to=ชื่อ */
 const to=(qs.get('to')||'').trim().slice(0,60);
-if(to){$('#envTo').textContent='ถึง คุณ'+to;$('#dear').textContent='เรียน คุณ'+to;$('#gname').value=to;$('#wname').value=to;$('#sname').value=to}
+if(to){$('#envTo').textContent='ถึง คุณ'+to;$('#dear').textContent='เรียน คุณ'+to;$('#gname').value=to;}
 /* ป้ายร่าง */
 if(!C.draft)$$('.draft-only').forEach(e=>e.remove());
 if(C.api){const n=$('#apiNote');if(n)n.remove()}
@@ -585,29 +537,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(r&&r.code)d.code=r.code;
  try{localStorage.setItem('rsvp',JSON.stringify(d))}catch(e){}
  showOk(d)});
-/* คำอวยพร */
-const wl=$('#wishes');let wPage=0;
-const card=(w,i)=>`<div class="pc" style="--t:${[-.8,.6,-.4,.9][i%4]}deg"><p>${esc(w.msg)}</p><b>— ${esc(w.name)}</b></div>`;
-async function loadW(more){const r=await apiGet({action:'wishes',page:wPage});if(!r||!r.items)return;
- if(!more)wl.innerHTML='';if(r.items.length)wl.insertAdjacentHTML('beforeend',r.items.map(card).join(''));else if(!more)return;
- $('#wmore').hidden=!r.more}
-loadW(false);$('#wmore').addEventListener('click',()=>{wPage++;loadW(true)});
-$('#wf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#wname').value.trim(),m=$('#wmsg').value.trim(),we=$('#werr');
- if(!n||!m){we.textContent='กรุณาใส่ทั้งชื่อและคำอวยพร';return}we.textContent='';
- const r=await api({type:'wish',name:n,msg:m});
- if(C.api&&!r.ok){we.textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง';return}
- const em=wl.querySelector('.empty');if(em)em.remove();wl.insertAdjacentHTML('afterbegin',card({name:n,msg:m},0));$('#wmsg').value='';
- if(!C.api)we.textContent='ร่าง: โปสการ์ดนี้ยังไม่ถูกบันทึก เห็นเฉพาะในเครื่องนี้'});
-/* หาโต๊ะ */
-const seatOpen=qs.get('seat')==='1'||today>=D(C.seatOpen);
-if(seatOpen)$('#seatLead').textContent='พิมพ์ชื่อที่ใช้ตอบรับเพื่อดูว่านั่งโต๊ะไหน';
-$('#sf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#sname').value.trim(),o=$('#sout');
- if(!n){o.textContent='กรุณาพิมพ์ชื่อ';return}
- if(!seatOpen){o.textContent='ยังไม่เปิดให้ค้นหา จะเปิดก่อนวันงานประมาณหนึ่งสัปดาห์';return}
- if(!C.api){o.textContent='ร่าง: ระบบหาโต๊ะยังไม่ได้ต่อกับ Google Sheet';return}
- o.textContent='กำลังค้นหา…';const r=await apiGet({action:'seat',name:n});
- if(r&&r.table){o.innerHTML=`<div class="tbl"><small>TABLE · โต๊ะ</small><b>${esc(r.table)}</b></div>`+(r.name?`<div class="note">${esc(r.name)}</div>`:'')}
- else o.textContent='ไม่พบชื่อนี้ ลองพิมพ์ชื่อจริงตามที่ตอบรับไว้ หรือสอบถามที่โต๊ะลงทะเบียน'});
 /* ตราประทับวีซ่า */
 for(const li of $$('.it li')){
  li.insertAdjacentHTML('beforeend',`<svg class="vs" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><rect x="6" y="14" width="88" height="72" rx="10" stroke-width="2.4"/><rect x="11" y="19" width="78" height="62" rx="7" stroke-width="1" stroke-dasharray="3 3"/></g><text x="50" y="30" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="9" textLength="${Math.min(66,li.dataset.e.length*7)}" lengthAdjust="spacingAndGlyphs">${li.dataset.e}</text><text x="50" y="62" text-anchor="middle" font-family="Charm" font-weight="700" font-size="16">${li.dataset.s}</text><text x="50" y="77" text-anchor="middle" font-family="Cormorant Garamond" font-size="9">23 · 10 · 27</text></svg>`)}
