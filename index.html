@@ -90,9 +90,17 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
 .cover svg{width:62%;height:auto}
 .cover .who{font:400 clamp(22px,7vw,30px)/1.25 "Pinyon Script","Charm",cursive}
 .inside{background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;padding:10%;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.inside p{margin:0;font:400 clamp(26px,8vw,34px)/1.3 "Charm",serif;color:var(--head)}
-.inside .dear{display:block;font:400 17px/1.5 "Trirong",serif;color:var(--soft);margin-bottom:10px}
-.inside small{display:block;margin-top:10px;font:14px/1.5 "Trirong",serif;color:var(--soft)}
+.inside{overflow:hidden;padding:20% 12% 16%;background:linear-gradient(160deg,#fbf3ea,#f4e6ec 55%,#eef0e1);color:#2b1419}
+.gui2{position:absolute;top:0;left:0;width:100%;height:100%;color:var(--plum);opacity:.1}
+.in-w{position:relative;width:100%}
+.in-t{font:600 11px/1.2 "Cormorant Garamond","Trirong",serif;letter-spacing:.2em;color:var(--olive)}
+.in-ph{position:relative;width:52%;margin:12px auto 0}
+.in-ph .ph{box-shadow:0 8px 18px rgba(60,10,20,.18);border:6px solid #fff;border-bottom-width:6px}
+.in-st{position:absolute;right:-30%;bottom:-12%;width:58%;color:var(--bur);opacity:.6;transform:rotate(-16deg)}
+.in-n{margin:16px 0 0;font:400 clamp(24px,7vw,30px)/1.25 "Charm",serif;color:var(--bur)}
+.in-d{font:600 clamp(20px,6vw,24px)/1.2 "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--bur);margin-top:4px}
+.inside .dear{display:block;font:400 15px/1.5 "Trirong",serif;color:#6d5357;margin-top:6px}
+.inside small{display:block;margin-top:10px;font:13px/1.5 "Trirong",serif;color:#6d5357}
 .open .cover{transform:rotateY(-165deg);opacity:0}
 .ctl{opacity:0;transition:opacity .6s 1.3s;text-align:center}.s2 .ctl{opacity:1}
 .go{margin-top:46px;font:600 16px "Trirong",serif;color:#f3dcc6;background:transparent;border:1px solid var(--gold);border-radius:999px;padding:12px 26px;min-height:44px;cursor:pointer}
@@ -111,7 +119,18 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
  <div class="book" id="book">
   <img class="fla" src="img/fl-top.webp" alt="">
   <img class="flb" src="img/fl-bottom.webp" alt="">
-  <div class="inside"><div><span class="dear" id="dear"></span><p>ยินดีต้อนรับสู่<br>การเดินทางของเรา</p><small>เลื่อนลงเพื่ออ่านต่อ</small></div></div>
+  <div class="inside">
+   <svg class="gui2" id="gui2" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+   <div class="in-w">
+    <div class="in-t">PASSPORT · หนังสือเดินทาง</div>
+    <span class="dear" id="dear"></span>
+    <div class="in-ph"><div class="ph" id="insidePh"><span>รูปคู่<br>รอรูปจริง</span></div>
+     <svg class="in-st" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="36" stroke-dasharray="2 3"/></g><text x="50" y="46" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="13" fill="currentColor">WELCOME</text><text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond" font-size="10" fill="currentColor">ABOARD</text></svg></div>
+    <p class="in-n"><span class="nm-a">เจ้าบ่าว</span> &amp; <span class="nm-b">เจ้าสาว</span></p>
+    <div class="in-d">23 · 10 · 2027</div>
+    <small>ยินดีต้อนรับสู่การเดินทางของเรา</small>
+   </div>
+  </div>
   <div class="cover" aria-label="ปกหนังสือเดินทาง">
    <div><div class="t foil">PASSPORT</div><div class="th foil">หนังสือเดินทางสู่วันวิวาห์</div></div>
    <svg viewBox="0 0 200 200" aria-hidden="true" style="filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))">
@@ -253,11 +272,6 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
 
 <style>
 .story>p{margin:18px 0 0}
-.route{margin:26px -6px 0;position:relative}
-.route svg{display:block;width:100%;height:auto;overflow:visible}
-.stops{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
-.stops b{display:block;font:600 15px/1.35 "Trirong",serif}
-.stops span{display:block;font-size:13.5px;color:var(--soft);line-height:1.45}
 .pics{display:flex;gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;margin:26px -22px 0;padding:10px 22px 18px}
 .pol{flex:0 0 64%;scroll-snap-align:center;border-radius:4px;background:#fff;padding:10px 10px 0;box-shadow:0 8px 20px rgba(60,10,20,.18);transform:rotate(-1.5deg);position:relative}
 .pol:nth-child(2n){transform:rotate(1.5deg)}
@@ -272,23 +286,7 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
  <img class="pf" src="img/petal6.webp" alt="" style="left:14px;bottom:18px;width:34px;transform:rotate(-50deg)">
  <img class="pf" src="img/petal2.webp" alt="" style="right:30px;bottom:-12px;width:42px;transform:rotate(70deg)">
  <img class="spr r c" src="img/fl-corner.webp" alt="">
- <div style="text-align:center"><span class="en">How it all started</span><h2>เรื่องของเรา</h2></div>
- <p id="storyText"><span class="blank">เรื่องราวของคู่บ่าวสาว รอข้อความจริง เช่น พบกันครั้งแรกที่ไหน คบกันมานานเท่าไร และวันที่ตัดสินใจจะใช้ชีวิตด้วยกัน</span></p>
- <div class="route" aria-label="เส้นทางของเรา">
-  <svg viewBox="0 0 340 120" aria-hidden="true">
-   <path id="flightPath" d="M30 92 C 90 10, 150 10, 170 52 S 260 106, 310 30" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="4 6"/>
-   <g fill="var(--bur)"><circle cx="30" cy="92" r="7"/><circle cx="170" cy="52" r="7"/><circle cx="310" cy="30" r="9"/></g>
-   <g fill="#fff"><circle cx="30" cy="92" r="2.6"/><circle cx="170" cy="52" r="2.6"/><path d="M310 25.5c-2-3-6-1.5-5 1.5.6 2 5 5 5 5s4.4-3 5-5c1-3-3-4.5-5-1.5z"/></g>
-   <path d="M-8-1l7 2 4-4c1-1 2.6-.5 2 .6l-3.6 4.6 2.6 6.6-1.6.5-4-5-3 2.4.5 2.6-1 .4-2-3-3-1.6.4-1 2.6.4 2.6-3-4.6-3z" fill="var(--olive)" id="plane">
-    <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#flightPath"/></animateMotion>
-   </path>
-  </svg>
-  <ol class="stops" id="stops">
-   <li><b>พบกันครั้งแรก</b><span class="blank">ที่ไหน · ปีไหน</span></li>
-   <li><b>วันขอแต่งงาน</b><span class="blank">ที่ไหน · ปีไหน</span></li>
-   <li><b>วันวิวาห์</b><span>23 ต.ค. 2570</span></li>
-  </ol>
- </div>
+ <div style="text-align:center"><span class="en">Our moments</span><h2>เรื่องของเรา</h2></div>
  <div class="pics" id="pics" aria-label="รูปคู่ ปัดดูได้"></div>
  <div class="pnav"><button type="button" id="pPrev" aria-label="รูปก่อนหน้า">‹</button><button type="button" id="pNext" aria-label="รูปถัดไป">›</button></div>
 </section>
@@ -296,18 +294,17 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
 
 <style>
 .venue{width:100%;height:auto;margin-top:22px;color:var(--soft)}
-.sw{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;justify-content:center}
-.sw div{text-align:center;font-size:13.5px;color:var(--soft)}
-.sw i{display:block;width:58px;height:58px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.15)}
+.dress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px}
+.dress figure{margin:0;text-align:center}
+.dress svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(40,6,14,.12))}
+.dress figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.dress-note{font-size:14px;color:var(--soft);margin:10px 0 0}
 .tags{display:grid;gap:12px;margin-top:26px;text-align:left}
 .tag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 18px;position:relative;box-shadow:0 6px 14px rgba(60,10,20,.07)}
 .tag::before{content:"";position:absolute;left:-1px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
 .tag b{display:block;font:600 11.5px/1.3 "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--olive)}
 .tag p{margin:4px 0 0;font-size:15.5px;line-height:1.55}
 .tag a{color:var(--head);font-weight:600}
-.cts{display:grid;gap:8px;margin-top:6px}
-.cts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center}
-.cts .tel{white-space:nowrap}
 </style>
 <section class="page top-spr" id="place" style="text-align:center">
  <img class="pf" src="img/petal4.webp" alt="" style="left:8px;bottom:30px;width:30px;transform:rotate(20deg)">
@@ -328,18 +325,40 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
  <div class="tags">
   <div class="tag"><b>PARKING · ที่จอดรถ</b><p id="parking"><span class="blank">รายละเอียดที่จอดรถ เช่น ลานจอดของโรงแรม จำนวนช่อง</span></p></div>
   <div class="tag"><b>GATE · ทางเข้าห้องจัดเลี้ยง</b><p id="entrance"><span class="blank">ทางเข้า ชั้น และจุดสังเกต</span></p></div>
-  <div class="tag"><b>HELP DESK · สอบถามระหว่างทาง</b><div class="cts" id="contacts">
-   <div><span>ฝ่ายเจ้าบ่าว: <span class="blank">ชื่อผู้ประสานงาน</span></span><span class="tel blank">เบอร์โทร</span></div>
-   <div><span>ฝ่ายเจ้าสาว: <span class="blank">ชื่อผู้ประสานงาน</span></span><span class="tel blank">เบอร์โทร</span></div>
-  </div></div>
  </div>
 
  <div style="margin-top:56px"><span class="en">Dress code</span><h2>การแต่งกาย</h2>
- <p style="margin:12px 0 0">ขอเชิญแต่งกายในโทนสีของงาน</p>
- <div class="sw">
-  <div><i style="background:#6a1424"></i>เบอร์กันดี</div>
-  <div><i style="background:#5a2a4c"></i>พลัม</div>
-  <div><i style="background:#6b7a3a"></i>เขียวมะกอก</div>
+ <p style="margin:12px 0 0">ขอเชิญแต่งกายในโทนสีของงาน<br>ทั้งชุดสุภาพสำหรับคุณผู้ชายและคุณผู้หญิง</p>
+ <div class="dress">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>
+<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<symbol id="fw" viewBox="0 0 80 230">
+ <g filter="url(#wc)">
+ <path d="M40 10c-7 0-9 6-9 10 0 6 3 10 9 10s9-4 9-10c0-4-2-10-9-10z" fill="#e7c6ab"/>
+ <path d="M31 17c0-8 6-11 10-11 6 0 10 4 9 11-3-4-6-6-10-6-3 0-6 2-9 6z M44 6c4-3 9-1 9 3 0 3-3 4-5 3" fill="#3b2420"/>
+ <path d="M37 30h6v8h-6z" fill="#e7c6ab"/>
+ <path d="M30 40c3-3 17-3 20 0l-2 22c-1 6 1 10 3 14l16 140H11l16-140c2-4 4-8 3-14z" fill="currentColor"/>
+ <path d="M30 40c3-3 17-3 20 0l-2 22c-1 6 1 10 3 14l16 140H11l16-140c2-4 4-8 3-14z" fill="url(#sh)"/>
+ <path d="M30 42c-3 2-5 14-6 26-1 9 0 18 2 24M50 42c3 2 5 14 6 26 1 9 0 18-2 24" stroke="#e7c6ab" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <path d="M29 63h22" stroke="#000" stroke-opacity=".2" stroke-width="2"/><path d="M36 78l-8 136M44 78l4 136M40 80l-2 134" stroke="#fff" stroke-opacity=".18" stroke-width="1.4" fill="none"/><path d="M30 40c3-3 17-3 20 0l-2 22c-1 6 1 10 3 14l16 140H11l16-140c2-4 4-8 3-14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity=".7"/>
+ </g></symbol>
+<symbol id="fm" viewBox="0 0 80 230">
+ <g filter="url(#wc)">
+ <path d="M40 9c-7 0-9 6-9 11 0 6 3 10 9 10s9-4 9-10c0-5-2-11-9-11z" fill="#e2bfa2"/>
+ <path d="M31 18c-1-8 4-12 9-12 6 0 10 4 9 12-2-4-5-5-9-5s-7 1-9 5z" fill="#2c1d1a"/>
+ <path d="M37 30h6v7h-6z" fill="#e2bfa2"/>
+ <path d="M30 112l-2 98h11l2-84 2 84h11l-2-98z" fill="currentColor"/>
+ <path d="M26 40c4-3 24-3 28 0l4 10-3 66H25l-3-66z" fill="currentColor"/>
+ <path d="M26 40c4-3 24-3 28 0l4 10-3 66H25l-3-66z M30 112l-2 98h11l2-84 2 84h11l-2-98z" fill="url(#sh)"/>
+ <path d="M36 38l4 20 4-20z" fill="#f4ede4"/><path d="M34 40l6 24 6-24" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.3"/><path d="M40 64v48" stroke="#000" stroke-opacity=".18" stroke-width="1"/><path d="M38.5 41h3l-1.5 4z" fill="#2c1d1a"/>
+ <path d="M23 46c-3 18-4 34-3 54M57 46c3 18 4 34 3 54" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <path d="M28 210h12M42 210h12" stroke="#2c1d1a" stroke-width="4" stroke-linecap="round"/>
+ </g></symbol>
+</defs></svg>
+  <figure style="color:#6a1424"><svg viewBox="0 0 160 230" role="img" aria-label="ชุดสีเบอร์กันดี ทั้งชายและหญิง"><use href="#fw" x="0" width="80" height="230"/><use href="#fm" x="72" width="80" height="230"/></svg><figcaption>เบอร์กันดี</figcaption></figure>
+  <figure style="color:#5a2a4c"><svg viewBox="0 0 160 230" role="img" aria-label="ชุดสีพลัม ทั้งชายและหญิง"><use href="#fw" x="0" width="80" height="230"/><use href="#fm" x="72" width="80" height="230"/></svg><figcaption>พลัม</figcaption></figure>
+  <figure style="color:#6b7a3a"><svg viewBox="0 0 160 230" role="img" aria-label="ชุดสีเขียวมะกอก ทั้งชายและหญิง"><use href="#fw" x="0" width="80" height="230"/><use href="#fm" x="72" width="80" height="230"/></svg><figcaption>เขียวมะกอก</figcaption></figure>
  </div></div>
 </section>
 <hr class="sep">
@@ -432,9 +451,6 @@ const C={
  date:[2027,10,23],                /* ค.ศ., เดือน, วัน */
  times:{procession:'',engagement:'',blessing:'',lunch:''}, /* เช่น '07.09' */
  venue:{name:'',room:'',map:'',address:'',parking:'',entrance:''},
- contacts:[{side:'ฝ่ายเจ้าบ่าว',name:'',tel:''},{side:'ฝ่ายเจ้าสาว',name:'',tel:''}],
- story:'',
- stops:[{title:'พบกันครั้งแรก',text:''},{title:'วันขอแต่งงาน',text:''},{title:'วันวิวาห์',text:'23 ต.ค. 2570'}],
  coverPhoto:'',
  photos:[{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''},{src:'',cap:'',stamp:''}],
  rsvpBy:'',                        /* เช่น '30 กันยายน 2570' */
@@ -456,12 +472,9 @@ fill('.par-a',C.parentsGroom);fill('.par-b',C.parentsBride);fill('.venue-name',C
 fill('#deadline',C.rsvpBy);
 if(C.initials[0]&&C.initials[1]){$('#m1').textContent=C.initials[0];$('#m2').textContent=C.initials[1];$('#sealMono').textContent=C.initials[0]+'&'+C.initials[1]}
 for(const li of $$('.it li')){const t=C.times[li.dataset.k];if(t)li.querySelector('time').textContent=t+' น.'}
-if(C.story){const p=$('#storyText');p.textContent=C.story}
 ['parking','entrance'].forEach(k=>{if(C.venue[k])$('#'+k).textContent=C.venue[k]});
-if(C.contacts.some(c=>c.name)){$('#contacts').innerHTML=C.contacts.map(c=>`<div><span>${esc(c.side)}: ${esc(c.name)}</span>${c.tel?`<a class="tel" href="tel:${esc(c.tel.replace(/[^0-9+]/g,''))}">${esc(c.tel)}</a>`:''}</div>`).join('')}
 if(C.venue.map){const m=$('#map');m.href=C.venue.map;m.removeAttribute('aria-disabled')}else $('#map').addEventListener('click',e=>e.preventDefault());
-$('#stops').innerHTML=C.stops.map(s=>`<li><b>${esc(s.title)}</b>${s.text?`<span>${esc(s.text)}</span>`:'<span class="blank">ที่ไหน · ปีไหน</span>'}</li>`).join('');
-if(C.coverPhoto)$('#coverPh').innerHTML=`<img src="${esc(C.coverPhoto)}" alt="รูปคู่บ่าวสาว">`;
+if(C.coverPhoto){$('#coverPh').innerHTML=`<img src="${esc(C.coverPhoto)}" alt="รูปคู่บ่าวสาว">`;$('#insidePh').innerHTML=`<img src="${esc(C.coverPhoto)}" alt="รูปคู่บ่าวสาว">`}
 const stC=['#6a1424','#5a2a4c','#6b7a3a','#8a3a2a'],stR=[-10,12,-6,9];
 $('#pics').innerHTML=C.photos.map((p,i)=>`<figure class="pol" style="margin:0"><div class="ph">${p.src?`<img src="${esc(p.src)}" alt="${esc(p.cap||'รูปคู่')}" loading="lazy">`:`<span>รูปที่ ${i+1}</span>`}</div>
  <figcaption>${p.cap?esc(p.cap):'<span class="blank">คำบรรยายรูป</span>'}</figcaption>
@@ -499,7 +512,9 @@ openB.addEventListener('click',()=>{if(!openB.dataset.o)petals();book.classList.
   h+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width=".55"/>`}
  for(let k=0;k<9;k++){let d='';for(let x=0;x<=400;x+=4)d+=(x?'L':'M')+x+' '+(230+k*7+6*Math.sin(x/18+k)).toFixed(1);h+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width=".5"/>`}
  h+='<g opacity=".7" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="310" cy="150" r="46"/><path d="M296 140l18 5 10-10c2-2 6-1 5 2l-9 11 6 17-4 1-10-13-8 6 1 6-3 1-5-8-8-4 1-2 6 1 7-8-12-8z" fill="currentColor" stroke="none"/></g>';
- $('#gui').innerHTML=h}
+ $('#gui').innerHTML=h;
+ let h2='';for(let k=0;k<26;k++){const R=40+k*6,r=8+k*.5;let d='';for(let i=0;i<=720;i++){const t=i/720*2*Math.PI,rr=R+r*Math.sin(16*t+k*.4);d+=(i?'L':'M')+(150+rr*Math.cos(t)).toFixed(1)+' '+(200+rr*Math.sin(t)*1.15).toFixed(1)}h2+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width=".5"/>`}
+ $('#gui2').innerHTML=h2}
 /* ส่งข้อมูลไป Apps Script */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function api(payload){if(!C.api)return {ok:false,offline:true};let last={ok:false};
