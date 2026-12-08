@@ -254,7 +254,7 @@ h2{font:600 clamp(30px,8vw,40px)/1.15 "Charm",serif;margin:0;text-wrap:balance;c
 .it li{display:grid;grid-template-columns:80px 22px minmax(0,1fr);align-items:start;padding:14px 104px 14px 0;position:relative;min-height:112px}
 .prop{position:absolute;right:4px;top:2px;width:96px;height:96px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
 .prop.in{opacity:1;transform:none}
-.prop svg{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(40,6,14,.18))}
+.prop img{display:block;width:100%;height:100%;object-fit:contain}
 .it time{font:600 19px/1.4 "Cormorant Garamond",serif;color:var(--head);white-space:nowrap;text-align:right}
 .it i{width:11px;height:11px;margin:9px auto 0;border-radius:50%;background:var(--paper);border:2px solid var(--olive);position:relative;z-index:1}
 .it b{display:block;font-weight:600}.it small{display:block;font-size:14px;color:var(--soft);line-height:1.5}
@@ -545,76 +545,11 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  try{localStorage.setItem('rsvp',JSON.stringify(d))}catch(e){}
  showOk(d)});
 /* ของประกอบแต่ละพิธี */
-const PROPS={
-procession:`<svg viewBox="0 0 100 100"><defs><linearGradient id="pg1" x1="0" x2="1"><stop offset="0" stop-color="#9c6f35"/><stop offset=".35" stop-color="#f3d48f"/><stop offset=".6" stop-color="#c4914b"/><stop offset="1" stop-color="#8a5f2c"/></linearGradient><linearGradient id="pg2" x1="0" x2="1"><stop offset="0" stop-color="#3e6b33"/><stop offset=".45" stop-color="#7fae55"/><stop offset="1" stop-color="#335a2a"/></linearGradient></defs>
-<ellipse cx="50" cy="93" rx="22" ry="3.5" fill="#000" opacity=".18"/>
-<path d="M33 90q17 6 34 0l-3-5q-14 4-28 0z" fill="url(#pg1)" stroke="#7a5426" stroke-width=".6"/>
-<path d="M45 85q-1-7 1-11h8q2 4 1 11z" fill="url(#pg1)" stroke="#7a5426" stroke-width=".6"/>
-<ellipse cx="50" cy="73" rx="8" ry="2.5" fill="url(#pg1)" stroke="#7a5426" stroke-width=".6"/>
-<path d="M20 62q30 6 60 0q-4 10-30 12q-26-2-30-12z" fill="url(#pg1)" stroke="#7a5426" stroke-width=".7"/>
-<path d="M20 62q30 6 60 0" fill="none" stroke="#fff3c9" stroke-width=".8" opacity=".8"/>
-<path d="M24 62q26 5 52 0l-3 4q-23 5-46 0z" fill="#8b2a35"/>
-<path d="M27 64l3 6M35 66l2 6M45 67l1 6M55 67l-1 6M65 66l-2 6M73 64l-3 6" stroke="#c9a36a" stroke-width=".8"/>
-<path d="M24 61q0-30 26-36q26 6 26 36z" fill="#f7f2e6" stroke="#cdbfa9" stroke-width=".6"/>
-${(()=>{let o='';for(let r=0;r<6;r++){const y=58-r*5.6,w=24-r*r*.62;const n=Math.max(3,Math.round(w/2.6));for(let i=0;i<=n;i++){const x=50-w+i*(2*w/n);o+=`<circle cx="${x.toFixed(1)}" cy="${(y-Math.sin(i/n*Math.PI)*1.2).toFixed(1)}" r="2.2" fill="#fffdf7" stroke="#d6cab6" stroke-width=".35"/>`}}return o})()}
-<path d="M26 54q24 6 48 0" fill="none" stroke="#c0404a" stroke-width="2.4"/><path d="M31 43q19 5 38 0" fill="none" stroke="#7fae55" stroke-width="2"/><path d="M37 33q13 3.5 26 0" fill="none" stroke="#c0404a" stroke-width="1.8"/>
-<g fill="#c0404a"><circle cx="30" cy="57" r="1.4"/><circle cx="70" cy="57" r="1.4"/></g>
-<circle cx="50" cy="21" r="6.5" fill="#a3262f"/><path d="M46.5 19q3.5-4.5 7 0q-1 4.5-3.5 3.3q-2.5 1.2-3.5-3.3z" fill="#c9414a"/><path d="M46 21.5a4 4 0 0 0 8 0" fill="none" stroke="#7a1820" stroke-width=".8"/>
-<path d="M43 25q-6-1-8 3q5 1 8-3zM57 25q6-1 8 3q-5 1-8-3z" fill="#5f8a3c"/>
-<path d="M50 61v12" stroke="#c9a36a" stroke-width=".6" opacity="0"/>
-</svg>`,
-engagement:`<svg viewBox="0 0 100 100"><defs><linearGradient id="pr1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a3323c"/><stop offset="1" stop-color="#5e1520"/></linearGradient><linearGradient id="pr2" x1="0" x2="1"><stop offset="0" stop-color="#a87b3e"/><stop offset=".4" stop-color="#ffe7a8"/><stop offset=".7" stop-color="#c4914b"/><stop offset="1" stop-color="#8a5f2c"/></linearGradient><radialGradient id="pr3" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#f8e6e6"/><stop offset="1" stop-color="#d9b3b6"/></radialGradient></defs>
-<ellipse cx="50" cy="91" rx="30" ry="4" fill="#000" opacity=".18"/>
-<path d="M22 52L28 16h44l6 36z" fill="#4a0f19"/><path d="M27 48L31.5 20h37L73 48z" fill="url(#pr3)"/>
-<path d="M31.5 20h37" stroke="#c9a36a" stroke-width="1"/>
-<path d="M20 54h60v30q-30 6-60 0z" fill="url(#pr1)"/><path d="M20 54h60l-2 6H22z" fill="#7a1d2a"/>
-<path d="M22 60q28 4 56 0" stroke="#c9a36a" stroke-width="1" fill="none"/>
-<ellipse cx="50" cy="56" rx="22" ry="5" fill="#3a0b14"/><path d="M36 56q14 5 28 0q-2-5-14-5t-14 5z" fill="#2a070e"/>
-<circle cx="50" cy="44" r="11" fill="none" stroke="url(#pr2)" stroke-width="3.6"/>
-<circle cx="50" cy="44" r="11" fill="none" stroke="#fff4cc" stroke-width=".7" stroke-dasharray="6 30" opacity=".9"/>
-<path d="M44 31l6-8 6 8-6 5z" fill="#eaf6ff" stroke="#9fb8c8" stroke-width=".6"/><path d="M44 31h12M50 23v13M47 27l3 4 3-4" fill="none" stroke="#b8d0de" stroke-width=".45"/>
-<path d="M46 34l4 3 4-3" fill="none" stroke="url(#pr2)" stroke-width="1.6"/>
-<g fill="#fff6d8"><path d="M64 22l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path d="M33 30l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></g>
-</svg>`,
-blessing:`<svg viewBox="0 0 100 100"><defs><linearGradient id="pc1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset=".6" stop-color="#f1d9d3"/><stop offset="1" stop-color="#d5aea6"/></linearGradient><linearGradient id="pc2" x1="0" x2="1"><stop offset="0" stop-color="#9c6f35"/><stop offset=".4" stop-color="#f6dc9c"/><stop offset=".7" stop-color="#c4914b"/><stop offset="1" stop-color="#8a5f2c"/></linearGradient></defs>
-<ellipse cx="50" cy="93" rx="26" ry="3.5" fill="#000" opacity=".18"/>
-<path d="M30 90q20 5 40 0l-3-6q-17 4-34 0z" fill="url(#pc2)" stroke="#7a5426" stroke-width=".6"/>
-<path d="M28 80q22 8 44 0q-3 6-22 7q-19-1-22-7z" fill="url(#pc2)" stroke="#7a5426" stroke-width=".6"/>
-<g fill="#fffdf6" stroke="#ddd3c3" stroke-width=".35">${Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2;return `<circle cx="${(50+Math.cos(a)*21).toFixed(1)}" cy="${(80+Math.sin(a)*4.5).toFixed(1)}" r="2.1"/>`}).join('')}</g>
-<g transform="rotate(58 52 50) translate(4 -6)">
-<path d="M50 90q-4-6-9-14q-9-14-7-26q2-9 16-11q14 2 16 11q2 12-7 26q-5 8-9 14z" fill="url(#pc1)" stroke="#a98b84" stroke-width=".7"/>
-<path d="M53 44q11 4 10 16q-1 12-9 24q-2 3-4 5q4-9 4-20q0-14-1-25z" fill="#e7a7a2" stroke="#b9827b" stroke-width=".6"/>
-<path d="M54 46q7 6 6 14t-6 20" fill="none" stroke="#f6d1cc" stroke-width="1.2"/>
-<ellipse cx="50" cy="38" rx="13" ry="4.2" fill="url(#pc1)" stroke="#a98b84" stroke-width=".6"/>
-<ellipse cx="50" cy="31.5" rx="9" ry="3.2" fill="url(#pc1)" stroke="#a98b84" stroke-width=".6"/>
-<ellipse cx="50" cy="26" rx="5.6" ry="2.3" fill="url(#pc1)" stroke="#a98b84" stroke-width=".6"/>
-<path d="M47.6 24q2.4-6 4.8 0z" fill="url(#pc2)" stroke="#7a5426" stroke-width=".5"/>
-<path d="M37 40q13 6 26 0" fill="none" stroke="url(#pc2)" stroke-width="2.4"/>
-<path d="M39 58q6 3 10 2M37 50q7 3 12 2M42 68q4 2 8 1" fill="none" stroke="#c7a199" stroke-width=".8"/>
-<path d="M47 86q3 4 3 6" fill="none" stroke="url(#pc2)" stroke-width="2.2" stroke-linecap="round"/>
-</g>
-<g fill="#a9cde0" stroke="#7fa8c0" stroke-width=".4"><path d="M12 76q-2.4 4 0 6.4q2.4-2.4 0-6.4z"/><path d="M8 84q-2 3.6 0 5.6q2-2 0-5.6z"/><path d="M15 87q-1.6 3 0 4.6q1.6-1.6 0-4.6z"/></g>
-</svg>`,
-lunch:`<svg viewBox="0 0 100 100"><defs><radialGradient id="pl1" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e9e0d2"/></radialGradient><linearGradient id="pl2" x1="0" x2="1"><stop offset="0" stop-color="#9c6f35"/><stop offset=".4" stop-color="#f6dc9c"/><stop offset="1" stop-color="#8a5f2c"/></linearGradient></defs>
-<ellipse cx="46" cy="78" rx="40" ry="13" fill="#000" opacity=".16"/>
-<ellipse cx="44" cy="72" rx="38" ry="14" fill="url(#pl1)" stroke="#c9b9a6" stroke-width=".7"/>
-<ellipse cx="44" cy="72" rx="33" ry="11.5" fill="none" stroke="#8b2a35" stroke-width="1.6"/>
-<ellipse cx="44" cy="72" rx="30" ry="10.3" fill="none" stroke="url(#pl2)" stroke-width=".8" stroke-dasharray="2 2"/>
-<ellipse cx="44" cy="70" rx="20" ry="6.5" fill="#e9dccb"/>
-<path d="M28 68q16-10 32 0q-4 6-16 6t-16-6z" fill="#b5452e"/>
-<path d="M32 66q4-4 8-1q-3 4-8 1zM44 63q5-3 9 1q-5 3-9-1zM38 70q5-2 8 1q-4 2-8-1z" fill="#d86a3c"/>
-<path d="M34 63l3-2M50 66l3-2M42 67l2-3" stroke="#6f9a45" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M58 84L94 52" stroke="#8b2a35" stroke-width="2.4" stroke-linecap="round"/><path d="M62 87L97 57" stroke="#8b2a35" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M88 57l6-5M91 62l6-5" stroke="url(#pl2)" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M66 30h22l-3 14q-8 4-16 0z" fill="url(#pl1)" stroke="#c9b9a6" stroke-width=".7"/>
-<ellipse cx="77" cy="30" rx="11" ry="3" fill="#c99a5b" stroke="#c9b9a6" stroke-width=".6"/>
-<path d="M68 36q9 3 18 0" stroke="#8b2a35" stroke-width="1.2" fill="none"/>
-<path d="M73 24q-3-4 0-8M79 24q3-4 0-8" fill="none" stroke="#c8b7a4" stroke-width="1" stroke-linecap="round" opacity=".8"/>
-</svg>`};
+const PROPS={procession:'khan',engagement:'ring',blessing:'conch',lunch:'lunch'};
 
 /* ตราประทับวีซ่า */
 for(const li of $$('.it li')){
- if(PROPS[li.dataset.k])li.insertAdjacentHTML('beforeend','<div class="prop" aria-hidden="true">'+PROPS[li.dataset.k]+'</div>');
+ if(PROPS[li.dataset.k])li.insertAdjacentHTML('beforeend','<div class="prop" aria-hidden="true"><img src="img/prop-'+PROPS[li.dataset.k]+'.webp" alt="" loading="lazy"></div>');
  li.insertAdjacentHTML('beforeend',`<svg class="vs" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><rect x="6" y="14" width="88" height="72" rx="10" stroke-width="2.4"/><rect x="11" y="19" width="78" height="62" rx="7" stroke-width="1" stroke-dasharray="3 3"/></g><text x="50" y="30" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="9" textLength="${Math.min(66,li.dataset.e.length*7)}" lengthAdjust="spacingAndGlyphs">${li.dataset.e}</text><text x="50" y="62" text-anchor="middle" font-family="Charm" font-weight="700" font-size="16">${li.dataset.s}</text><text x="50" y="77" text-anchor="middle" font-family="Cormorant Garamond" font-size="9">23 · 10 · 27</text></svg>`)}
 /* ค่อย ๆ ปรากฏ */
 if('IntersectionObserver' in window&&!reduce){
